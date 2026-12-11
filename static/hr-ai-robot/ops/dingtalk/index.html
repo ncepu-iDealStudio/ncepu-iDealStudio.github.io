@@ -1,0 +1,1323 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="招聘协调自动化：收简历、筛选、分发、面试通知与候选人回执">
+      
+      
+      
+        <link rel="canonical" href="https://ncepu-idealstudio.github.io/hr-ai-robot/ops/dingtalk/">
+      
+      
+        <link rel="prev" href="../resend/">
+      
+      
+        <link rel="next" href="../../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>钉钉机器人 - AI-HR 招聘协调系统</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="AI-HR 招聘协调系统" class="md-header__button md-logo" aria-label="AI-HR 招聘协调系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-HR 招聘协调系统
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              钉钉机器人
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://gitee.com/ncepu-bj/hr-ai-robot" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI-HR 招聘协调系统" class="md-nav__button md-logo" aria-label="AI-HR 招聘协调系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI-HR 招聘协调系统
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://gitee.com/ncepu-bj/hr-ai-robot" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/it-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IT 管理员手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resend 邮件链路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    钉钉机器人
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    钉钉机器人
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 开始前先确认 3 件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 步 · 登录开发者后台
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 步 · 创建应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 步 · 开启机器人能力
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 步 · 填机器人信息（5 项）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 步 · 消息接收模式选 Stream（第二容易错）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 步 · 发布机器人（很多人漏掉这步）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 步 · 开通权限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 步 · 发布版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 步 · 把机器人加进测试群
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做完之后：其实只需要 2 个值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自检 3 条（全过才算真建好）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡住了看这里
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一件必须提前知道的事（不是配置问题，改不了）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附：9 步速览（打印用）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. 开始前先确认 3 件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 步 · 登录开发者后台
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 步 · 创建应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 步 · 开启机器人能力
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 步 · 填机器人信息（5 项）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 步 · 消息接收模式选 Stream（第二容易错）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 步 · 发布机器人（很多人漏掉这步）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 步 · 开通权限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 步 · 发布版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 步 · 把机器人加进测试群
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做完之后：其实只需要 2 个值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自检 3 条（全过才算真建好）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡住了看这里
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一件必须提前知道的事（不是配置问题，改不了）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附：9 步速览（打印用）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">钉钉机器人创建清单（照着勾）</h1>
+<blockquote>
+<p><strong>用途</strong>：照着这份清单做，做完 9 步就能把 Client ID / Secret 交给开发接入（RobotCode 等同于 Client ID，可不填）。
+<strong>预计</strong>：20~30 分钟（不含平台审核等待）。
+<strong>重要</strong>：不要跳步。第 6 步没点发布，机器人就不算启用，@ 它不会有任何反应。</p>
+</blockquote>
+<hr />
+<h2 id="0-3">0. 开始前先确认 3 件事</h2>
+<ul>
+<li>[ ] 你用的是<strong>企业管理员</strong>账号（普通成员<strong>看不到</strong>「创建应用」入口）</li>
+<li>[ ] 你有一个<strong>测试群</strong>（建议新建一个只有你和一位同事的群，别拿正式工作群试）</li>
+<li>[ ] 你能打开 <a href="https://open-dev.dingtalk.com/">https://open-dev.dingtalk.com/</a></li>
+</ul>
+<blockquote>
+<p>第 1 条不满足：让管理员把你的账号加成「开发者」或「应用管理员」；或者请管理员代做前 8 步。
+第 3 条打不开：检查网络，或换个浏览器（建议 Chrome / Edge）。</p>
+</blockquote>
+<hr />
+<h2 id="1">第 1 步 · 登录开发者后台</h2>
+<p><strong>在哪</strong>：<a href="https://open-dev.dingtalk.com/">https://open-dev.dingtalk.com/</a>
+<strong>做什么</strong>：右上角用钉钉扫码登录
+<strong>完成标志</strong>：左侧能看到「应用开发」菜单</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="2">第 2 步 · 创建应用</h2>
+<p><strong>在哪</strong>：应用开发 → <strong>企业内部应用</strong> → 创建应用
+<strong>填什么</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>建议填法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用名称</td>
+<td>招聘助手</td>
+</tr>
+<tr>
+<td>应用描述</td>
+<td>收简历、排面试、发通知</td>
+</tr>
+<tr>
+<td>应用图标</td>
+<td>可后补，先跳过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⚠️ 最容易错的一步</strong>：如果页面上同时有「自定义机器人 / 企业内部应用」两个入口，<strong>必须选企业内部应用</strong>。
+选了「自定义机器人（webhook）」，后面<strong>发不了文件、也收不到消息</strong>，只能删掉重建。</p>
+<p><strong>完成标志</strong>：进入了应用详情页，左侧有「应用能力」「权限管理」这些菜单</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="3">第 3 步 · 开启机器人能力</h2>
+<p><strong>在哪</strong>：应用详情 → 左侧「应用能力」→「机器人」
+<strong>做什么</strong>：点开启 / 添加机器人
+<strong>完成标志</strong>：出现机器人配置表单（能看到"机器人名称"这样的输入框）</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="4-5">第 4 步 · 填机器人信息（5 项）</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填什么</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机器人名称</td>
+<td>招聘助手</td>
+<td>—</td>
+</tr>
+<tr>
+<td>机器人图标</td>
+<td>240×240 的 png</td>
+<td>建议先随便传一张</td>
+</tr>
+<tr>
+<td>机器人简介</td>
+<td>收简历·排面试</td>
+<td><strong>≤10 字</strong></td>
+</tr>
+<tr>
+<td>机器人描述</td>
+<td>帮你收简历、筛人、排面试、发通知</td>
+<td>≤200 字</td>
+</tr>
+<tr>
+<td>消息预览图</td>
+<td>png / jpeg</td>
+<td>≤2M</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>简介是「加群时给人看的那一句话」，越短越好。</p>
+</blockquote>
+<p><strong>完成标志</strong>：5 项都填了，页面没有红色报错</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="5-stream">第 5 步 · 消息接收模式选 Stream（第二容易错）</h2>
+<p><strong>在哪</strong>：同一页，找「消息接收模式」
+<strong>做什么</strong>：选 <strong>Stream 模式</strong></p>
+<p><strong>⚠️ 不要选 HTTP 模式</strong>。HTTP 模式要求一个<strong>公网可访问的 HTTPS 地址</strong>（还要备案），我们内网给不出来，选了就是收不到任何消息。</p>
+<p><strong>完成标志</strong>：单选按钮停在 Stream 上</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="6">第 6 步 · 发布机器人（很多人漏掉这步）</h2>
+<p><strong>在哪</strong>：页面下方「发布」按钮
+<strong>完成标志</strong>：页面上出现「点击调试」按钮 —— 有它说明发布成功了</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="7">第 7 步 · 开通权限</h2>
+<p><strong>在哪</strong>：左侧「权限管理」（有的版本显示为「开发配置」→「权限管理」）
+<strong>做什么</strong>：按下面的关键词搜，勾上对应项</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>搜什么关键词</th>
+<th>不开会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>往群里发消息</td>
+<td>企业内机器人发送消息</td>
+<td>回执发不出去，@ 了没反应</td>
+</tr>
+<tr>
+<td>接收消息</td>
+<td>机器人接收消息</td>
+<td>事件收不到，@ 了没反应</td>
+</tr>
+<tr>
+<td>发简历压缩包</td>
+<td>媒体文件上传</td>
+<td>附件传不上去，只能发纯文字</td>
+</tr>
+<tr>
+<td>（可选）按姓名找人</td>
+<td>通讯录成员读取</td>
+<td>只影响"按名字查人"，主链路不需要</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>权限名称各版本略有出入，搜关键词即可。<strong>实在找不到就把权限页整页截图发给开发</strong>，不要猜着勾。</p>
+</blockquote>
+<p><strong>完成标志</strong>：权限列表里这几项显示「已开通」</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="8">第 8 步 · 发布版本</h2>
+<p><strong>在哪</strong>：左侧「版本管理与发布」→ 创建新版本
+<strong>填什么</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本号</td>
+<td>1.0.0</td>
+</tr>
+<tr>
+<td>版本描述</td>
+<td>首版：收消息 + 发消息</td>
+</tr>
+<tr>
+<td>可用范围</td>
+<td><strong>先选「部分成员」，只包含你自己</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>选「全员」可能要走企业审批，会卡住；先用部分成员验证，通了再放大范围。</p>
+</blockquote>
+<p><strong>完成标志</strong>：版本状态显示「已发布」</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="9">第 9 步 · 把机器人加进测试群</h2>
+<p><strong>在哪</strong>：钉钉客户端 → 打开测试群 → 右上角 → <strong>群设置</strong> → <strong>机器人</strong> → <strong>添加机器人</strong>
+<strong>做什么</strong>：找到刚建的应用机器人 → 添加
+<strong>完成标志</strong>：群里出现这个机器人</p>
+<ul>
+<li>[ ]</li>
+</ul>
+<hr />
+<h2 id="2_1">做完之后：其实只需要 2 个值</h2>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>从哪里拿</th>
+<th>填在这里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client ID</strong></td>
+<td>左侧「基础信息」→ 凭证与基础信息（旧称 AppKey）</td>
+<td><code>________________</code></td>
+</tr>
+<tr>
+<td><strong>Client Secret</strong></td>
+<td>同上（<strong>只显示一次</strong>，当场复制；旧称 AppSecret）</td>
+<td><code>________________</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>RobotCode 不用抄。</strong> 官方文档写明「robotCode 即机器人应用的 AppKey」——它和
+Client ID 是同一个值。程序在 <code>DINGTALK_ROBOT_CODE</code> 留空时会自动回填，填了也不算错。</p>
+<p><strong>群的 conversationId 不用抄</strong>。第一次 @ 机器人 说话时，事件里自带这个值，程序自己记下来。
+这是钉钉比飞书省事的地方（飞书的群 ID 要人抄进配置文件）。</p>
+</blockquote>
+<p>填完把这三个值给开发（<strong>不要贴在群里或截图发群</strong>，Secret 等同于密码）。</p>
+<hr />
+<h2 id="3_1">自检 3 条（全过才算真建好）</h2>
+<ul>
+<li>[ ] 群里 <code>@机器人</code> 说「你好」，钉钉后台的「机器人」页面能看到接收记录</li>
+<li>[ ] 机器人能回一句话到群里（说明<strong>发消息</strong>权限通了）</li>
+<li>[ ] <strong>私聊</strong>机器人发一个 zip 文件，能收到（说明<strong>媒体上传</strong>通了，这是第一版发简历包的前提）</li>
+</ul>
+<p>第 3 条不通，多半是「媒体文件上传」没开，或者应用建成了自定义机器人。</p>
+<hr />
+<h2 id="_2">卡住了看这里</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看不到「创建应用」</td>
+<td>账号不是管理员</td>
+<td>找企业管理员开通权限</td>
+</tr>
+<tr>
+<td>应用里没有「机器人」菜单</td>
+<td>应用类型选错了</td>
+<td>删掉重建，选<strong>企业内部应用</strong></td>
+</tr>
+<tr>
+<td>页面里找不到 RobotCode</td>
+<td>它在「机器人」页，不在「凭证与基础信息」；也可以不填——它等于 Client ID，留空自动回填</td>
+<td>不用管，直接留空</td>
+</tr>
+<tr>
+<td>群里 @ 了没反应</td>
+<td>权限没开 / 机器人没进群 / 选成了 HTTP</td>
+<td>按第 7、9、5 步依次查</td>
+</tr>
+<tr>
+<td>机器人回不了话</td>
+<td>发送消息权限没开</td>
+<td>回第 7 步补</td>
+</tr>
+<tr>
+<td>私聊发文件没反应</td>
+<td>媒体上传没开，或是自定义机器人</td>
+<td>查第 7 步；是后者就重建</td>
+</tr>
+<tr>
+<td>发布版本被驳回 / 一直待审</td>
+<td>可用范围选了全员</td>
+<td>改成「部分成员」再发</td>
+</tr>
+<tr>
+<td>找不到「权限管理」</td>
+<td>不同版本菜单位置不同</td>
+<td>在左侧菜单里找「开发配置」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">一件必须提前知道的事（不是配置问题，改不了）</h2>
+<p><strong>钉钉群里 @机器人，机器人收不到文件消息。</strong> 官方明确不支持语音、视频、文件，而且<strong>不报错</strong>——是压根收不到，看起来像"没反应"。</p>
+<p>所以：</p>
+<ul>
+<li>主管发简历 → 走<strong>私聊机器人</strong>，或者继续走<strong>邮箱</strong>（现有链路最稳）</li>
+<li>群里只发<strong>文字指令</strong>（"安排面试""改期""淘汰"）</li>
+</ul>
+<p>对外话术里要写清楚，否则主管扔个文件进群、等半天没反应，会以为是系统坏了。</p>
+<hr />
+<h2 id="9_1">附：9 步速览（打印用）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>一步搞定什么</th>
+<th>打勾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>登录开发者后台</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>建<strong>企业内部应用</strong></td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>开机器人能力</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>填机器人 5 项信息</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>接收模式选 <strong>Stream</strong></td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>发布机器人</strong></td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>开 3~4 项权限</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>发布版本（部分成员）</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>机器人加进群</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

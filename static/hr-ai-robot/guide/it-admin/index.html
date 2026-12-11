@@ -1,0 +1,1186 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="招聘协调自动化：收简历、筛选、分发、面试通知与候选人回执">
+      
+      
+      
+        <link rel="canonical" href="https://ncepu-idealstudio.github.io/hr-ai-robot/guide/it-admin/">
+      
+      
+        <link rel="prev" href="../quick-start/">
+      
+      
+        <link rel="next" href="../../ops/deployment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>IT 管理员手册 - AI-HR 招聘协调系统</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#it" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="AI-HR 招聘协调系统" class="md-header__button md-logo" aria-label="AI-HR 招聘协调系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-HR 招聘协调系统
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IT 管理员手册
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://gitee.com/ncepu-bj/hr-ai-robot" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI-HR 招聘协调系统" class="md-nav__button md-logo" aria-label="AI-HR 招聘协调系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI-HR 招聘协调系统
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://gitee.com/ncepu-bj/hr-ai-robot" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IT 管理员手册
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IT 管理员手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 装完先做什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 公司与邮箱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 办公软件三选一
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 邮箱
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 邮箱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-smtp-imap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 SMTP + IMAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-resend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Resend
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 组织与主管
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 岗位与筛选
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 大模型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 安装向导与体检
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 生效规则
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 权限与审计
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 企业通讯录查询
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/resend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resend 邮件链路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ops/dingtalk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    钉钉机器人
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 装完先做什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 公司与邮箱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 办公软件三选一
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 邮箱
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 邮箱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-smtp-imap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 SMTP + IMAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-resend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Resend
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 组织与主管
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 岗位与筛选
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 大模型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 安装向导与体检
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 生效规则
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 权限与审计
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 企业通讯录查询
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="it">IT 管理员配置与使用手册</h1>
+<blockquote>
+<p>目标：装完系统后，由 IT 管理员在 <code>/admin</code> 完成预配置，不依赖改 YAML。<br />
+入口：<code>https://&lt;域名&gt;/admin</code>，口令为 <code>.env</code> 的 <code>ADMIN_PASSWORD</code>（未设置则配置台拒绝打开）。</p>
+<p>不需要懂编程。会打开网页、填表、点保存就够；本文出现的字段名与页面一一对应。
+只想知道「第一步点哪」可以看 <a href="../quick-start/">快速开始（非技术版）</a>，
+不懂的词查它的「名词对照表」。</p>
+</blockquote>
+<h2 id="1">1. 装完先做什么</h2>
+<ol>
+<li>打开 <code>/admin/setup</code>，按「安装向导」的缺项逐条修；</li>
+<li>先配「公司与邮箱」；</li>
+<li>再配「办公软件」：飞书 / 钉钉 / 纯邮件三选一；</li>
+<li>配「邮箱」：SMTP/IMAP 或 Resend；</li>
+<li>配「组织与主管」：新增部门、填主管姓名/邮箱/平台 ID/部门群；</li>
+<li>配「岗位与筛选」：关键词、硬条件、权重、阈值；</li>
+<li>配「大模型配置」：供应商、模型、Key、优先级；</li>
+<li>回「系统体检」复查，全绿后启用。</li>
+</ol>
+<h2 id="2">2. 公司与邮箱</h2>
+<p>路径：<code>/admin/company</code></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公司名称</td>
+<td>邮件签名与对外话术</td>
+</tr>
+<tr>
+<td>HR 姓名/称呼/联系方式</td>
+<td>面试通知与回执</td>
+</tr>
+<tr>
+<td>招聘收件邮箱</td>
+<td>候选人看到的发件/回复地址</td>
+</tr>
+<tr>
+<td>发件人显示名</td>
+<td>邮件 From 的显示名</td>
+</tr>
+<tr>
+<td>默认面试地点</td>
+<td>通知邮件正文</td>
+</tr>
+<tr>
+<td>线上会议链接</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>回复别名域名</td>
+<td><code>reply+token@域名</code> 兜底路由</td>
+</tr>
+<tr>
+<td>每日 cron / 时区</td>
+<td>自动收简历时间</td>
+</tr>
+</tbody>
+</table>
+<p>保存写入 <code>config/company.d/company.yaml</code> 覆盖层，不修改 <code>positions.yaml</code>。</p>
+<h2 id="3">3. 办公软件三选一</h2>
+<p>路径：<code>/admin/im</code></p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适用</th>
+<th>必须填</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>飞书</td>
+<td>公司用飞书</td>
+<td><code>FEISHU_APP_ID</code>、<code>FEISHU_APP_SECRET</code>、群 <code>FEISHU_CHAT_ID</code> 或 <code>FEISHU_WEBHOOK_URL</code></td>
+</tr>
+<tr>
+<td>钉钉</td>
+<td>公司用钉钉</td>
+<td><code>DINGTALK_APP_KEY</code>、<code>DINGTALK_APP_SECRET</code>、<code>DINGTALK_CHAT_ID</code>（可留空等入站学习）、<code>HR_DINGTALK_USER_ID</code></td>
+</tr>
+<tr>
+<td>纯邮件</td>
+<td>没有飞书/钉钉</td>
+<td><code>IM_CHANNEL=email</code>，不需要任何 IM 凭证</td>
+</tr>
+</tbody>
+</table>
+<p><strong>钉钉要点</strong>：</p>
+<ul>
+<li>必须建「企业内部应用机器人」，消息接收模式选 Stream；</li>
+<li>群里必须 @ 机器人，平台才推送消息；</li>
+<li><code>DINGTALK_CLIENT_ID</code> 一般等于 AppKey；<code>DINGTALK_ROBOT_CODE</code> 留空自动取 Client ID；</li>
+<li><code>DINGTALK_HR_CHAT_ID</code> 是 HR 协调群，留空退回默认群。</li>
+</ul>
+<p><strong>纯邮件要点</strong>：</p>
+<ul>
+<li>系统不生成 IM 消息，也不会报「主管未绑定 IM」；</li>
+<li><code>MAIL_MODE=live</code>、<code>MAIL_INBOUND_PROVIDER=imap</code>（或 resend）；</li>
+<li>HR 告警会发到 <code>HR_MAILBOX</code>。</li>
+</ul>
+<h2 id="4">4. 邮箱</h2>
+<p>路径：<code>/admin/email</code></p>
+<h3 id="41-smtp-imap">4.1 SMTP + IMAP</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAIL_MODE</code></td>
+<td><code>live</code> 真发；<code>mock</code> 只写 <code>.eml</code>；<code>off</code> 完全关闭</td>
+</tr>
+<tr>
+<td><code>MAIL_PROVIDER</code></td>
+<td><code>smtp</code> 或 <code>resend</code></td>
+</tr>
+<tr>
+<td><code>MAIL_INBOUND_PROVIDER</code></td>
+<td><code>imap</code> 或 <code>resend</code></td>
+</tr>
+<tr>
+<td><code>HR_MAILBOX</code></td>
+<td>收简历 + HR 审批身份</td>
+</tr>
+<tr>
+<td><code>HR_SENDER_NAME</code></td>
+<td>发件显示名</td>
+</tr>
+<tr>
+<td><code>MAIL_ALLOWED_DOMAINS</code></td>
+<td>允许发指令的主管/HR 域名，逗号分隔；留空不限制</td>
+</tr>
+<tr>
+<td><code>SMTP_*</code> / <code>IMAP_*</code></td>
+<td>服务商后台获取</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-resend">4.2 Resend</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>从哪拿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RESEND_API_KEY</code></td>
+<td>Resend 控制台 → API Keys</td>
+</tr>
+<tr>
+<td><code>RESEND_WEBHOOK_SECRET</code></td>
+<td>Resend 控制台 → Webhooks → Signing Secret</td>
+</tr>
+<tr>
+<td><code>RESEND_FROM</code></td>
+<td>已验证域名下的发件地址</td>
+</tr>
+<tr>
+<td><code>RESEND_RETRY_SECONDS</code></td>
+<td>未处理事件重试间隔</td>
+</tr>
+</tbody>
+</table>
+<p>Webhook 地址填：<code>https://&lt;域名&gt;/api/v1/webhooks/resend</code>，事件选 <code>email.received</code>。
+收到事件后系统先验签、落库，再由后台通过 Receiving API 拉正文/附件。</p>
+<blockquote>
+<p>密钥留空 = 不修改；页面只显示掩码。不要把密钥贴到聊天或工单里。</p>
+</blockquote>
+<h2 id="5">5. 组织与主管</h2>
+<p>路径：<code>/admin/org</code></p>
+<ul>
+<li>表格每个部门一行；点部门名/「编辑配置」打开抽屉；</li>
+<li>可填：主管姓名、称呼、邮箱、飞书 open_id、钉钉 userId、飞书部门群 ID、钉钉部门群 ID；</li>
+<li>「保存草稿」写入 <code>config/departments.d/</code>，立即重载；</li>
+<li>「删除草稿」恢复 <code>positions.yaml</code> 原生值；</li>
+<li>「解绑主管」清掉运行期绑定，预置值保留；</li>
+<li>「+ 新增部门」创建新部门草稿；岗位可到 <code>/admin/positions</code> 添加。</li>
+</ul>
+<p><strong>ID 从哪来</strong>：</p>
+<ul>
+<li>飞书 open_id：飞书开放平台/管理后台可查，<code>ou_</code> 开头；</li>
+<li>钉钉 userId：钉钉管理后台通讯录可见，通常是数字/工号；</li>
+<li>部门群 ID：飞书群 <code>oc_...</code>；钉钉 <code>openConversationId</code>。</li>
+</ul>
+<p>留空也可以：主管在群里说「绑定技术部」，HR 确认后生效。预置 ID 的好处是不用等主管先说话。</p>
+<h2 id="6">6. 岗位与筛选</h2>
+<p>路径：<code>/admin/positions</code></p>
+<ul>
+<li>每个岗位可编辑：名称、部门、人数、关键词、及格线、岗位描述、筛选规则 JSON；</li>
+<li>筛选规则 JSON 包含 <code>hard_conditions</code>、<code>weighted</code>、<code>semantic_weight</code>、<code>always_pass_names</code>；</li>
+<li>保存写入 <code>config/positions.d/&lt;code&gt;-&lt;hash&gt;.yaml</code>，同 code 覆盖主配置；</li>
+<li>上线前把 <code>always_pass_names</code> 清空，避免测试白名单绕过筛选。</li>
+</ul>
+<h2 id="7">7. 大模型</h2>
+<p>路径：<code>/admin/models</code></p>
+<ul>
+<li>支持多供应商、Base URL、模型名、Key、优先级、启停、思考模式；</li>
+<li>保存后自动探测一次连通性；</li>
+<li>可用 <code>PUT /admin/api/providers</code> 脚本写入；<code>POST /admin/api/providers/test</code> 单条测试；</li>
+<li>Key 不回传浏览器；掩码提交表示不修改。</li>
+</ul>
+<h2 id="8">8. 安装向导与体检</h2>
+<ul>
+<li><code>/admin/setup</code>：按缺项逐条修，给出「去配置」链接；</li>
+<li><code>/admin</code>：8 组检查，失败优先排序；</li>
+<li>常见失败：数据库、管理员口令、IM 凭证、HR 邮箱、模型 Key。</li>
+</ul>
+<h2 id="9">9. 生效规则</h2>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>生效方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型供应商、系统参数、IM/邮箱连接</td>
+<td>保存后重建容器，立即生效</td>
+</tr>
+<tr>
+<td>公司资料、部门主管、岗位规则</td>
+<td>保存后 <code>sync_config</code>，下一轮任务生效</td>
+</tr>
+<tr>
+<td><code>IM_CHANNEL</code> 切换平台</td>
+<td>保存后<strong>重启服务</strong>，长连接才会连新平台</td>
+</tr>
+<tr>
+<td>数据库地址、端口</td>
+<td>重启服务</td>
+</tr>
+</tbody>
+</table>
+<p>页面状态带显示「已生效 / 待重启 / 生效状态未知」，以它为准。</p>
+<h2 id="10">10. 权限与审计</h2>
+<ul>
+<li>配置台只有一个管理员口令，不建多账号；</li>
+<li>连续错 5 次锁 10 分钟；</li>
+<li>每次保存写 <code>config_audits</code>：分区、键名、原因、操作者、前后 revision，不记密钥值；</li>
+<li>支持撤销上次保存（仅当 <code>.env</code> 未被别的改动覆盖）。</li>
+</ul>
+<h2 id="11">11. 企业通讯录查询</h2>
+<p>系统不会默认批量抓取全公司通讯录。查询平台成员 ID 需要：</p>
+<ul>
+<li>飞书：应用开通通讯录读取 scope（如 <code>contact:user.base:readonly</code>），由 IT 管理员主动发起；</li>
+<li>钉钉：应用开通通讯录权限，且管理员可见范围包含目标部门；</li>
+<li>未授权时接口返回明确错误，不落库、不猜测。</li>
+</ul>
+<blockquote>
+<p>当前版本的目录查询依赖企业平台管理员授权；未配置时按 <code>BLOCKED</code> 处理，具体 scope 以平台当前文档为准。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
